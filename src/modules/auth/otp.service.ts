@@ -35,7 +35,7 @@ export const otpService = {
     if (!user || !user.isActive) throw AppError.unauthorized("Invalid or expired code");
 
     return {
-      accessToken: signAccessToken({ id: user.id, role: user.role }),
+      accessToken: signAccessToken({ id: user.id, role: user.role, employerId: user.employerId }),
       tokenType: "Bearer",
       expiresIn: ACCESS_TOKEN_TTL_SECONDS,
     };

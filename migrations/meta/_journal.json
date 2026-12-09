@@ -8,6 +8,27 @@
       "when": 1796212929586,
       "tag": "0000_curious_randall",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796715310525,
+      "tag": "0001_parched_the_renegades",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796726186547,
+      "tag": "0002_cool_iceman",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796726946660,
+      "tag": "0003_absurd_richard_fisk",
+      "breakpoints": true
     }
   ]
 }
