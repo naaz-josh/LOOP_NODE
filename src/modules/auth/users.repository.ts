@@ -1,12 +1,12 @@
 //only file that will interact with the database
 import { desc, eq } from "drizzle-orm";
 import { AppError } from "../../shared/errors.js";
-import { db } from "../../shared/db.js";
+import { db, type DbExecutor } from "../../shared/db.js";
 import { users } from "./users.schema.js";
 import { isUniqueViolation } from "../../shared/db-errors.js";
 
 
-type NewUser = {phone :string, role:string}
+type NewUser = { phone: string; role: string; employerId?: string | null }
 type UserPatch ={phone?:string,role?:string,Active?:boolean}
 
 
@@ -24,9 +24,9 @@ return plain data and never touch req or res*/
 //object with methods that will interact with the database
 export const userRepository={
     //insert a new user
-    async insert(user:NewUser){
+    async insert(user: NewUser, executor: DbExecutor = db){
           try{
-            const [result]=await db.insert(users).values(user).returning()
+            const [result]=await executor.insert(users).values(user).returning()
             return result 
           }
           catch(err){
