@@ -3,26 +3,14 @@ import { desc, eq } from "drizzle-orm";
 import { AppError } from "../../shared/errors.js";
 import { db } from "../../shared/db.js";
 import { users } from "./users.schema.js";
+import { isUniqueViolation } from "../../shared/db-errors.js";
 
 
 type NewUser = {phone :string, role:string}
 type UserPatch ={phone?:string,role?:string,Active?:boolean}
 
 
-    function isUniqueViolation(err: unknown): boolean {
-        const candidates = [err];
-        if (typeof err === "object" && err !== null && "cause" in err) {
-          candidates.push(err.cause);
-        }
-      
-        return candidates.some(
-          (candidate) =>
-            typeof candidate === "object" &&
-            candidate !== null &&
-            "code" in candidate &&
-            candidate.code === "23505",
-        );
-      }
+
 
 
 //Every repository method follows one shape:

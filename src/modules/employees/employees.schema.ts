@@ -1,6 +1,6 @@
 import{pgTable,uuid,text,timestamp,date,check,index,unique} from "drizzle-orm/pg-core";
 import { employers } from "../employers/employer.schema.js";
-import { users } from "../users.schema.js";
+import { users } from "../auth/users.schema.js";
 import { sql } from "drizzle-orm";
 
 

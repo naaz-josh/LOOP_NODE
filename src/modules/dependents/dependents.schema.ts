@@ -1,5 +1,5 @@
 import{pgTable,uuid,text,timestamp,date,check,index,foreignKey,unique} from "drizzle-orm/pg-core";
-import { employees } from "../auth/employees/employees.schema.js";
+import { employees } from "../employees/employees.schema.js";
 import { sql } from "drizzle-orm";
 
 export const dependents=pgTable("dependents",{
