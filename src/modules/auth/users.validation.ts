@@ -9,14 +9,18 @@ const role = z.enum(["employee", "hr_admin", "op_admin", "doctor"]);
 export const createUserSchema = z.object({
     phone: phone,
     role: role,
+    employerId: z.uuid().optional(),
 });
 
 export const updateUserSchema = z.object({
     phone: phone.optional(),
     role: role.optional(),
+    employerId: z.uuid().optional(),
 }).refine((data) => Object.keys(data).length > 0, "Provide at least one field");
 
 export const idParamSchema = z.object({ id: z.uuid() });
+
+export const employerParamSchema = z.object({ employerId: z.uuid() });
 
 //z.coerce converts an input value into the expected JavaScript type before validating it.
 export const listQuerySchema = z.object({

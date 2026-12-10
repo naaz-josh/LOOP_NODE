@@ -5,6 +5,7 @@ import { requireAuth, requireRole } from './shared/auth.middleware.js'
 import { AppError } from './shared/errors.js'
 import { ZodError } from 'zod'
 import { Request, Response, NextFunction } from 'express'
+import { employersRouter } from './modules/employers/employers.routes.js'
 
 export function createApp(){
     const app = express()
@@ -19,6 +20,7 @@ const result = await pool.query("SELECT now() AS time");
     app.use(express.json())
     app.use('/api/v1/auth', authRouter);
     app.use('/api/v1/users', requireAuth, requireRole("op_admin"), usersRouter);
+    app.use('/api/v1/employers', requireAuth, requireRole("op_admin"), employersRouter);
     app.use((_req, res) => {
         res.status(404).json({ error: "not_found", message: "Route not found" });
       });
