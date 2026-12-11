@@ -10,3 +10,4 @@ employeeRouter.use("/:employeeId/dependents", dependentRouter);
 employeeRouter.get("/:employeeId", c.getEmployee);
 employeeRouter.patch("/:employeeId", c.updateEmployee);
 employeeRouter.post("/:employeeId/deactivate", c.deactivateEmployee);
+employeeRouter.post("/:employeeId/activate", c.activateEmployee);

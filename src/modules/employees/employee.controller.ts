@@ -36,3 +36,8 @@ export async function deactivateEmployee(req: Request, res: Response) {
   const { employerId, employeeId } = employeeParamsSchema.parse(req.params);
   res.json(await employeesService.deactivate(employerId, employeeId));
 }
+
+export async function activateEmployee(req: Request, res: Response) {
+  const { employerId, employeeId } = employeeParamsSchema.parse(req.params);
+  res.json(await employeesService.activate(employerId, employeeId));
+}
