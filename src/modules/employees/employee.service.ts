@@ -28,4 +28,10 @@ export const employeesService = {
     if (!row) throw AppError.notFound("Employee");
     return row;
   },
+
+  async activate(employerId: string, employeeId: string) {
+    const row = await employeeRepository.activate(employerId, employeeId);
+    if (!row) throw AppError.notFound("Employee");
+    return row;
+  },
 };
