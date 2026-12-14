@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { paginationSchema } from "../../shared/pagination.js";
+import { pageQuerySchema } from "../../shared/pagination.js";
 import { phone } from "../auth/users.validation.js";
 
 export const employerParamsSchema = z.object({ employerId: z.uuid() });
@@ -21,7 +21,7 @@ export const updateEmployeeSchema = z
   })
   .refine((v) => Object.keys(v).length > 0, "Provide at least one field");
 
-export const listEmployeesQuerySchema = paginationSchema.extend({
+export const listEmployeesQuerySchema = pageQuerySchema.extend({
   search: z.string().trim().min(1).max(100).optional(),
   status: z.enum(["active", "inactive"]).optional(),
 });

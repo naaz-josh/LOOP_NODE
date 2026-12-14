@@ -24,6 +24,9 @@ export const employerParamSchema = z.object({ employerId: z.uuid() });
 
 //z.coerce converts an input value into the expected JavaScript type before validating it.
 export const listQuerySchema = z.object({
+    search: z.string().trim().min(1).max(100).optional(),
+    role: z.enum(["employee", "hr_admin", "op_admin", "doctor"]).optional(),
+    isActive: z.enum(["true", "false"]).transform((v) => v === "true").optional(),
     limit: z.coerce.number().int().min(1).max(100).default(20),
-    offset: z.coerce.number().int().min(0).default(0),
+    page: z.coerce.number().int().min(1).default(1),
   });

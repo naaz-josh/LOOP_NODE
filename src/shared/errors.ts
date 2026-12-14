@@ -36,6 +36,9 @@ export class AppError extends Error {
     static serviceUnavailable(message = "Service unavailable") {
       return new AppError(503, "service_unavailable", message);
     }
-
+   
+    static unprocessable(code: string, message: string) {
+    return new AppError(422, code, message);
+}
 
   }

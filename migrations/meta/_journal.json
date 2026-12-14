@@ -29,6 +29,20 @@
       "when": 1796726946660,
       "tag": "0003_absurd_richard_fisk",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796969829238,
+      "tag": "0004_cold_the_enforcers",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796969897256,
+      "tag": "0005_wallet_tx_append_only",
+      "breakpoints": true
     }
   ]
 }
