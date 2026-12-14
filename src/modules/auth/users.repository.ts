@@ -1,14 +1,21 @@
 //only file that will interact with the database
-import { desc, eq } from "drizzle-orm";
+import { desc, eq,and, sql,ilike } from "drizzle-orm";
 import { AppError } from "../../shared/errors.js";
 import { db, type DbExecutor } from "../../shared/db.js";
-import { users } from "./users.schema.js";
+import { users, } from "./users.schema.js";
 import { isUniqueViolation } from "../../shared/db-errors.js";
+import { escapeLike } from "../../shared/like.js";
 
 
 type NewUser = { phone: string; role: string; employerId?: string | null }
 type UserPatch ={phone?:string,role?:string,Active?:boolean}
-
+export type ListUsersFilters = {
+  search?: string;
+  role?: "employee" | "hr_admin" | "op_admin" | "doctor";
+  isActive?: boolean;
+  limit: number;
+  offset: number;
+};
 
 
 
@@ -45,9 +52,25 @@ export const userRepository={
         return result
     },
     
-    async list(limit:number,offset:number){
-       const results = db.select().from(users).orderBy(desc(users.createdAt)).limit(limit).offset(offset)
-       return results
+    async list({ search, role, isActive, limit, offset }: ListUsersFilters) {
+    const where = and(
+    role !== undefined ? eq(users.role, role) : undefined,
+    isActive !== undefined ? eq(users.isActive, isActive) : undefined,
+    search ? ilike(users.phone, `%${escapeLike(search)}%`) : undefined,
+  );
+    const [data, counted] = await Promise.all([
+    db.select().from(users)
+      .where(where)
+      .orderBy(desc(users.createdAt), desc(users.id))
+      .limit(limit)
+      .offset(offset),
+
+    db.select({ total: sql<number>`count(*)::int` })
+      .from(users)
+      .where(where)
+  ]);
+     return { data, total: counted[0]?.total ?? 0 };
+
     },
     async update(id: string, patch: UserPatch){
         try{

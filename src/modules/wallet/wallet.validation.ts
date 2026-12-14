@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { paginationSchema } from "../../shared/pagination.js";
+import { pageQuerySchema } from "../../shared/pagination.js";
 
 export const walletParamsSchema = z.object({ employerId: z.uuid(), employeeId: z.uuid() });
 
@@ -19,4 +19,4 @@ export const debitBodySchema = z.object({
   note: z.string().trim().max(500).optional(),
 });
 
-export const listTransactionsQuerySchema = paginationSchema;
+export const listTransactionsQuerySchema = pageQuerySchema;

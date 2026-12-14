@@ -13,9 +13,14 @@ export async function getWallet(req: Request, res: Response) {
 
 export async function listTransactions(req: Request, res: Response) {
   const { employerId, employeeId } = walletParamsSchema.parse(req.params);
-  const { limit, offset } = listTransactionsQuerySchema.parse(req.query);
-  const { data, total } = await walletService.listTransactions(employerId, employeeId, limit, offset);
-  res.json({ data, total, limit, offset });
+  const { page, limit } = listTransactionsQuerySchema.parse(req.query);
+  const { data, pagination } = await walletService.listTransactions(
+    employerId,
+    employeeId,
+    page,
+    limit,
+  );
+  res.json({ data, pagination });
 }
 
 function readIdempotencyKey(req: Request): string {

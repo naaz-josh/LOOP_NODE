@@ -50,3 +50,9 @@ export const walletTransactions = pgTable(
     index("wallet_tx_wallet_created_idx").on(t.walletId, t.createdAt),
   ],
 );
+
+//idempotency key is used to ensure that the same transaction is not processed multiple times. It is a unique identifier for each transaction request.
+//1. Look for an existing row with this wallet and this key
+//2. If it exists, return that row and do not process the transaction again
+//different details             →  422 error (key reused for a different request)
+//3. If not found: insert the new row

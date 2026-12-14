@@ -17,8 +17,8 @@ export async function createEmployee(req: Request, res: Response) {
 export async function listEmployees(req: Request, res: Response) {
   const { employerId } = employerParamsSchema.parse(req.params);
   const query = listEmployeesQuerySchema.parse(req.query);
-  const { data, total } = await employeesService.list(employerId, query);
-  res.json({ data, total, limit: query.limit, offset: query.offset });
+  const { data, pagination } = await employeesService.list(employerId, query);
+  res.json({ data, pagination });
 }
 
 export async function getEmployee(req: Request, res: Response) {

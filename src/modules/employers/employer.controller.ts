@@ -10,9 +10,9 @@ export async function createEmployer(req: Request, res: Response) {
 }
 
 export async function listEmployers(req: Request, res: Response) {
-    const query = listEmployersQuerySchema.parse(req.query);
-  const { data, total } = await employersService.list(query);
-  res.json({ data, total, limit: query.limit, offset: query.offset });
+  const query = listEmployersQuerySchema.parse(req.query);
+  const { data, pagination } = await employersService.list(query);
+  res.json({ data, pagination });
 }
 
 export async function getEmployer(req: Request, res: Response) {

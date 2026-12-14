@@ -4,6 +4,14 @@ import { userService } from './users.service.js'
 import { createUserSchema,idParamSchema,listQuerySchema,updateUserSchema } from './users.validation.js'
 
 
+export type ListUsersFilters = {
+  search?: string;
+  role?: "employee" | "hr_admin" | "op_admin" | "doctor";
+  isActive?: boolean;
+  limit: number;
+  offset: number;
+};
+
 export async function createUser(req:Request,res:Response){
     const input = createUserSchema.parse(req.body);
     const data = await userService.create(input);
@@ -18,9 +26,9 @@ export async function getUserById(req:Request,res:Response){
 }
 
 export async function listUsers(req:Request,res:Response){
-   const {limit,offset}  = listQuerySchema.parse(req.query);
-   const data = await userService.list(limit, offset);
-   res.status(200).json({data,limit,offset});
+    const filters = listQuerySchema.parse(req.query);
+    const { data, pagination } = await userService.list(filters);
+    res.status(200).json({ data, pagination});
 }
 
 export async function updateUser(req: Request, res: Response) {

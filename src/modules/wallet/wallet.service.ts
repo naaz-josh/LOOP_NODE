@@ -1,4 +1,5 @@
 import { AppError } from "../../shared/errors.js";
+import { buildPagination, toOffset } from "../../shared/pagination.js";
 import { employerRepository } from "../employers/employer.repository.js";
 import { employeeRepository } from "../employees/employee.repository.js";
 import { walletRepository } from "./wallet.repository.js";
@@ -32,11 +33,15 @@ export const walletService = {
     };
   },
 
-  async listTransactions(employerId: string, employeeId: string, limit: number, offset: number) {
+  async listTransactions(employerId: string, employeeId: string, page: number, limit: number) {
     await loadContext(employerId, employeeId);
     const wallet = await walletRepository.findByEmployee(employerId, employeeId);
-    if (!wallet) return { data: [], total: 0 };
-    return walletRepository.listTransactions(wallet.id, limit, offset);
+    if (!wallet) {
+      return { data: [], pagination: buildPagination(page, limit, 0) };
+    }
+    const offset = toOffset(page, limit);
+    const { data, total } = await walletRepository.listTransactions(wallet.id, limit, offset);
+    return { data, pagination: buildPagination(page, limit, total) };
   },
 
   async apply(employerId: string, employeeId: string, input: ApplyRequest) {

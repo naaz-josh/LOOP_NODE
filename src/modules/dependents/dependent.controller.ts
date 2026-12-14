@@ -22,8 +22,8 @@ export async function listDependents(req: Request, res: Response) {
   const { employerId } = employerParamsSchema.parse(req.params);
   const { employeeId } = employeeIdParamSchema.parse(req.params);
   const query = listDependentsQuerySchema.parse(req.query);
-  const { data, total } = await dependentsService.list(employerId, employeeId, query);
-  res.json({ data, total, limit: query.limit, offset: query.offset });
+  const { data, pagination } = await dependentsService.list(employerId, employeeId, query);
+  res.json({ data, pagination });
 }
 
 export async function getDependent(req: Request, res: Response) {

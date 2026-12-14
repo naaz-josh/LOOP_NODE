@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { paginationSchema } from "../../shared/pagination.js";
+import { pageQuerySchema } from "../../shared/pagination.js";
 
 export const createEmployerSchema = z.object({
   name: z.string().trim().min(2).max(100),
@@ -12,7 +12,7 @@ export const updateEmployerSchema = z.object({
 
 export const employerIdParamSchema = z.object({ employerId: z.uuid() });
 
-export const listEmployersQuerySchema = paginationSchema.extend({
+export const listEmployersQuerySchema = pageQuerySchema.extend({
   search: z.string().trim().min(1).max(100).optional(),
   status: z.enum(["active", "inactive"]).optional(),
 });

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { paginationSchema } from "../../shared/pagination.js";
+import { pageQuerySchema } from "../../shared/pagination.js";
 
 export const employeeIdParamSchema = z.object({
   employeeId: z.uuid(),
@@ -28,7 +28,7 @@ export const updateDependentSchema = z
     message: "Provide at least one field",
   });
 
-export const listDependentsQuerySchema = paginationSchema.extend({
+export const listDependentsQuerySchema = pageQuerySchema.extend({
   search: z.string().trim().min(1).max(100).optional(),
   relation: z.enum(["spouse", "child", "parent"]).optional(),
 });

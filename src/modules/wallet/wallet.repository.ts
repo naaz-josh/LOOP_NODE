@@ -27,6 +27,8 @@ async function balanceOf(executor: DbExecutor, walletId: string): Promise<number
   return Number(row?.balance ?? 0);
 }
 
+//CASE WHEN type = 'credit' THEN amount_paise ELSE -amount_paise END turns each row into a signed number:
+
 export const walletRepository = {
   async findByEmployee(employerId: string, employeeId: string) {
     const [row] = await db
