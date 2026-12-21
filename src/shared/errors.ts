@@ -39,6 +39,10 @@ export class AppError extends Error {
    
     static unprocessable(code: string, message: string) {
     return new AppError(422, code, message);
-}
+    }
+
+    static badRequest(message: string) {
+      return new AppError(400, "bad_request", message);
+    }
 
   }
